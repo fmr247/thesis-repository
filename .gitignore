@@ -221,3 +221,41 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# =============================================================================
+# Replication package: licensed data and files from which it can be reconstructed
+# =============================================================================
+# Bloomberg index data and everything derived from it at the daily level are not
+# distributed (see data/README.md). Only the public FRED series are tracked.
+data/raw/*
+!data/raw/fred/
+data/raw/fred/*
+!data/raw/fred/DGS2.csv
+!data/raw/fred/DGS3MO.csv
+!data/raw/fred/T10Y2Y.csv
+data/processed/
+
+# Daily backtests (asset returns can be reconstructed from weights, returns and turnover)
+results/portfolios/
+results/extensions.pkl
+results/grouped_ew.pkl
+results/common_sector_forecast.pkl
+results/sector_rotation/
+results/hmm_univariate/portfolios.pkl
+
+# Jump model labels of other training windows (large; regenerate with run_window_labels.ipynb)
+results/robustness_*/jm_labels/
+
+# Figures written when the notebooks are rerun with the data (they plot index or portfolio paths)
+0_Data/plots/wealth_curves.pdf
+0_Data/plots/annual_relative_sectors.pdf
+1_Identification/plots/
+2_Prediction/plots/macro_features.pdf
+2_Prediction/plots/chosen_jump_penalty.pdf
+2_Prediction/plots/oos_sector_regimes/
+3_Allocation/plots/
+4_Evaluation/plots/
+5_Extensions/plots/
+thesis/figures/*.pdf
+thesis/figures/*.png
+thesis/figures/hmm_sectors*/

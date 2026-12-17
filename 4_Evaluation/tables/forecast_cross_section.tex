@@ -1,0 +1,24 @@
+\begin{table}[H]
+\centering
+\caption{Bullish minus bearish sectors on the same day, 2007--2026}
+\label{tab:forecast_cross_section}
+\small
+\begin{tabular}{lr}
+\toprule
+Trading days in the test period & 4{,}967 \\
+Days with at least one bullish and one bearish sector & 4{,}052 \\
+Mean return, bullish sectors (bp/day) & 5.56 \\
+Mean return, bearish sectors (bp/day) & 4.48 \\
+Spread, bullish $-$ bearish (bp/day) & 1.07 \\
+\quad 95\% CI (bp/day) & [$-$1.19, 3.33] \\
+Spread, annualised (\%, $\times 252$) & 2.70 \\
+\quad 95\% CI (\%) & [$-$2.99, 8.39] \\
+Two-sided $p$-value & 0.352 \\
+Share of days with a positive spread (\%) & 51.0 \\
+\bottomrule
+\end{tabular}
+\par\smallskip
+\begin{minipage}{\linewidth}\footnotesize
+On each day with at least one bullish and one bearish sector forecast: the equal-weighted mean total return of the bullish sectors minus that of the bearish sectors. The mean is taken over these days; its Newey--West standard error (9 lags) is computed on the full trading calendar, with the other days contributing zero, so that the lags are measured in trading days. The annualised spread is a conditional return difference ($\times 252$), not the return of an implementable strategy: it ignores transaction costs and is defined only on the days with mixed forecasts.
+\end{minipage}
+\end{table}

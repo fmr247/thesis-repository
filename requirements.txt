@@ -1,0 +1,25 @@
+# Package versions used for all results (Python 3.14.3).
+# Install with: pip install -r requirements.txt
+
+# Data and calculations
+numpy==2.5.4
+pandas==3.0.6
+scipy==1.18.1
+joblib==1.6.0                # parallel fits of the walk-forward models
+
+# Data sources
+fredapi==0.5.2               # FRED API (only needed to download VIXCLS)
+exchange_calendars==4.13.2   # official NYSE trading calendar
+
+# Models
+jumpmodels==0.1.1            # statistical jump model (Shu et al., 2025)
+scikit-learn==1.9.1
+xgboost==3.4.1
+cvxpy==1.9.3                 # portfolio optimisation
+clarabel==0.11.1             # solver used by cvxpy (solver=cp.CLARABEL)
+hmmlearn==0.3.3              # HMM benchmark; on Python 3.14 pip builds it from source (needs a C++ compiler)
+
+# Plots and notebooks
+matplotlib==3.11.2
+jupyter==1.1.1
+ipykernel==7.4.0

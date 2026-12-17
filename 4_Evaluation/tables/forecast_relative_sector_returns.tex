@@ -1,0 +1,28 @@
+\begin{table}[H]
+\centering
+\caption{Sector returns relative to the S\&P 500 after the sector's bullish and bearish forecasts, 2007--2026}
+\label{tab:forecast_relative_sector_returns}
+\small
+\begin{tabular}{lrrrcc}
+\toprule
+ & \multicolumn{2}{c}{Relative return (\% ann.)} & & & \\
+\cmidrule(lr){2-3}
+Sector & Bullish & Bearish & Bull $-$ bear (pp) & 95\% CI & $p$ (Holm) \\
+\midrule
+ConsDisc & 0.3 & 1.4 & $-$1.1 & [$-$12.2, 10.0] & 0.851 (1.000) \\
+ConsStap & $-$0.8 & $-$6.5 & 5.6 & [$-$7.7, 19.0] & 0.409 (1.000) \\
+Energy & $-$0.9 & $-$1.7 & 0.8 & [$-$17.2, 18.8] & 0.931 (1.000) \\
+Financials & $-$1.8 & $-$4.5 & 2.7 & [$-$12.8, 18.2] & 0.732 (1.000) \\
+HealthCare & 4.4 & $-$7.5 & 11.9 & [1.6, 22.2] & 0.024 (0.241) \\
+Industrials & $-$0.8 & 0.3 & $-$1.1 & [$-$10.4, 8.2] & 0.819 (1.000) \\
+InfoTech & 5.5 & 11.8 & $-$6.2 & [$-$17.1, 4.6] & 0.261 (1.000) \\
+Materials & $-$5.0 & 4.5 & $-$9.5 & [$-$21.8, 2.9] & 0.132 (1.000) \\
+CommServ & $-$2.0 & 1.2 & $-$3.2 & [$-$17.0, 10.6] & 0.653 (1.000) \\
+Utilities & $-$1.1 & $-$7.1 & 6.0 & [$-$9.7, 21.6] & 0.456 (1.000) \\
+\bottomrule
+\end{tabular}
+\par\smallskip
+\begin{minipage}{\linewidth}\footnotesize
+Daily total return of the sector minus that of the S\&P 500 (the risk-free rate cancels), on days on which the sector's own forecast is bullish or bearish; annualised mean ($\times 252$). Bull $-$ bear: OLS on a bullish dummy, Newey--West standard errors with 9 lags, 95\% CI = estimate $\pm 1.96$ SE, two-sided $p$, Holm-adjusted over the 10 sectors in parentheses. Bullish forecasts go with a higher relative return for 5 of 10 sectors.
+\end{minipage}
+\end{table}

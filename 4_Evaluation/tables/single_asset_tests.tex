@@ -1,0 +1,43 @@
+\begin{table}[H]
+\centering
+\caption{Sharpe ratio tests: 0/1 strategy minus buy-and-hold, 2007--2026}
+\label{tab:single_asset_tests}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrcrrrr}
+\toprule
+ & \multicolumn{4}{c}{Ledoit--Wolf (2008)} & & \\
+\cmidrule(lr){2-5}
+Asset & $\Delta$SR & 95\% CI & $p$ & Holm $p$ & Block & Previous $p$ \\
+\midrule
+ConsDisc & $-$0.012 & [$-$0.378, 0.353] & 0.948 & 1.000 & 10 & 0.945 \\
+ConsStap & $-$0.247 & [$-$0.585, 0.090] & 0.144 & 1.000 & 42 & 0.117 \\
+Energy & 0.008 & [$-$0.422, 0.437] & 0.970 & 1.000 & 42 & 0.974 \\
+Financials & $-$0.032 & [$-$0.416, 0.351] & 0.868 & 1.000 & 10 & 0.844 \\
+HealthCare & $-$0.093 & [$-$0.462, 0.276] & 0.632 & 1.000 & 1 & 0.593 \\
+Industrials & 0.081 & [$-$0.295, 0.456] & 0.660 & 1.000 & 2 & 0.662 \\
+InfoTech & $-$0.219 & [$-$0.519, 0.080] & 0.148 & 1.000 & 21 & 0.101 \\
+Materials & $-$0.144 & [$-$0.501, 0.213] & 0.426 & 1.000 & 2 & 0.410 \\
+CommServ & $-$0.080 & [$-$0.434, 0.274] & 0.656 & 1.000 & 5 & 0.640 \\
+Utilities & $-$0.104 & [$-$0.450, 0.242] & 0.551 & 1.000 & 1 & 0.517 \\
+\midrule
+LargeCap & 0.131 & [$-$0.256, 0.518] & 0.486 & 1.000 & 42 & 0.454 \\
+\midrule
+MidCap & $-$0.075 & [$-$0.446, 0.296] & 0.696 & 1.000 & 2 & 0.689 \\
+SmallCap & 0.234 & [$-$0.101, 0.569] & 0.177 & 1.000 & 2 & 0.124 \\
+EAFE & 0.048 & [$-$0.370, 0.467] & 0.832 & 1.000 & 1 & 0.815 \\
+EM & 0.379 & [$-$0.109, 0.867] & 0.131 & 1.000 & 5 & 0.093 \\
+AggBond & 0.118 & [$-$0.237, 0.474] & 0.513 & 1.000 & 63 & 0.548 \\
+Treasury & $-$0.035 & [$-$0.397, 0.328] & 0.852 & 1.000 & 2 & 0.850 \\
+HighYield & 1.098 & [0.184, 2.012] & 0.027 & 0.594 & 63 & 0.004 \\
+Corporate & $-$0.116 & [$-$0.548, 0.316] & 0.590 & 1.000 & 63 & 0.639 \\
+REIT & $-$0.174 & [$-$0.506, 0.159] & 0.309 & 1.000 & 10 & 0.282 \\
+Commodity & $-$0.043 & [$-$0.402, 0.317] & 0.806 & 1.000 & 63 & 0.827 \\
+Gold & $-$0.194 & [$-$0.593, 0.206] & 0.335 & 1.000 & 1 & 0.287 \\
+\bottomrule
+\end{tabular}
+\par\smallskip
+\begin{minipage}{\linewidth}\footnotesize
+$\Delta$SR: annualised Sharpe ratio of the 0/1 strategy minus buy-and-hold (excess returns after costs). Studentized circular block bootstrap of the paired daily excess returns (Ledoit and Wolf, 2008), HAC standard error with the prewhitened quadratic spectral kernel, block length chosen from \{1, 2, 5, 10, 21, 42, 63\} by their Algorithm 3.1 (1{,}000 pseudo series, 499 samples each), 10{,}000 samples; symmetric 95\% interval and two-sided $p$. Holm: adjusted over the 22 tests. Previous $p$: stationary bootstrap, mean block 21, not studentized (Section 10.2), for comparison.
+\end{minipage}
+\end{table}

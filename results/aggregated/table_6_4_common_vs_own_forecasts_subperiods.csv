@@ -1,0 +1,19 @@
+,,,Sharpe,MDD
+EW,A: aggregate,2007–2023,0.572074,-0.149733
+EW,A: aggregate,2024–2026,0.494403,-0.054419
+EW,B: common sector forecast,2007–2023,0.673124,-0.180806
+EW,B: common sector forecast,2024–2026,0.891399,-0.059006
+EW,C: own sector forecasts,2007–2023,0.683268,-0.177748
+EW,C: own sector forecasts,2024–2026,0.494468,-0.099345
+MinVar,A: aggregate,2007–2023,0.971062,-0.079782
+MinVar,A: aggregate,2024–2026,0.402382,-0.038482
+MinVar,B: common sector forecast,2007–2023,0.989763,-0.081406
+MinVar,B: common sector forecast,2024–2026,0.554769,-0.027771
+MinVar,C: own sector forecasts,2007–2023,1.034191,-0.091215
+MinVar,C: own sector forecasts,2024–2026,0.108131,-0.028225
+MV,A: aggregate,2007–2023,0.677019,-0.160355
+MV,A: aggregate,2024–2026,0.461624,-0.069562
+MV,B: common sector forecast,2007–2023,0.687465,-0.200019
+MV,B: common sector forecast,2024–2026,0.701343,-0.069363
+MV,C: own sector forecasts,2007–2023,0.626081,-0.194431
+MV,C: own sector forecasts,2024–2026,0.707153,-0.100520

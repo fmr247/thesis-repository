@@ -1,0 +1,43 @@
+\begin{table}[H]
+\centering
+\caption{Single-asset performance: 0/1 strategy versus buy-and-hold, 2007--2026}
+\label{tab:single_asset_main}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrrrrrr}
+\toprule
+ & \multicolumn{2}{c}{Excess return (\%)} & \multicolumn{2}{c}{Volatility (\%)} & \multicolumn{2}{c}{Sharpe ratio} & & \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+Asset & B\&H & 0/1 & B\&H & 0/1 & B\&H & 0/1 & $\Delta$SR & $p$ \\
+\midrule
+ConsDisc & 11.4 & 7.0 & 23.0 & 14.4 & 0.49 & 0.48 & $-$0.01 & 0.948 \\
+ConsStap & 8.4 & 3.2 & 14.8 & 10.1 & 0.57 & 0.32 & $-$0.25 & 0.144 \\
+Energy & 9.4 & 4.9 & 29.4 & 14.9 & 0.32 & 0.33 & 0.01 & 0.970 \\
+Financials & 8.0 & 3.8 & 30.6 & 16.3 & 0.26 & 0.23 & $-$0.03 & 0.868 \\
+HealthCare & 10.0 & 4.9 & 17.4 & 10.2 & 0.57 & 0.48 & $-$0.09 & 0.632 \\
+Industrials & 10.3 & 7.3 & 21.6 & 13.1 & 0.48 & 0.56 & 0.08 & 0.660 \\
+InfoTech & 17.7 & 8.9 & 23.9 & 17.1 & 0.74 & 0.52 & $-$0.22 & 0.148 \\
+Materials & 8.7 & 3.3 & 24.1 & 15.1 & 0.36 & 0.22 & $-$0.14 & 0.426 \\
+CommServ & 9.7 & 5.1 & 21.8 & 13.9 & 0.45 & 0.37 & $-$0.08 & 0.656 \\
+Utilities & 7.7 & 3.6 & 19.4 & 12.1 & 0.40 & 0.30 & $-$0.10 & 0.551 \\
+\midrule
+LargeCap & 10.8 & 7.9 & 19.7 & 11.7 & 0.55 & 0.68 & 0.13 & 0.486 \\
+\midrule
+MidCap & 10.0 & 5.0 & 22.3 & 13.5 & 0.45 & 0.37 & $-$0.08 & 0.696 \\
+SmallCap & 9.3 & 9.7 & 25.1 & 16.0 & 0.37 & 0.61 & 0.23 & 0.177 \\
+EAFE & 5.3 & 3.7 & 17.8 & 10.7 & 0.30 & 0.34 & 0.05 & 0.832 \\
+EM & 6.2 & 7.3 & 19.6 & 10.4 & 0.32 & 0.70 & 0.38 & 0.131 \\
+AggBond & 1.4 & 1.3 & 4.4 & 3.1 & 0.31 & 0.43 & 0.12 & 0.513 \\
+Treasury & 2.1 & 1.1 & 13.4 & 8.6 & 0.16 & 0.12 & $-$0.03 & 0.852 \\
+HighYield & 3.8 & 5.4 & 6.0 & 3.1 & 0.64 & 1.74 & 1.10 & 0.027 \\
+Corporate & 2.4 & 1.1 & 5.8 & 3.7 & 0.42 & 0.30 & $-$0.12 & 0.590 \\
+REIT & 7.5 & 1.3 & 29.9 & 17.7 & 0.25 & 0.08 & $-$0.17 & 0.309 \\
+Commodity & 3.6 & 2.0 & 19.3 & 14.0 & 0.19 & 0.14 & $-$0.04 & 0.806 \\
+Gold & 9.5 & 3.7 & 17.9 & 10.9 & 0.53 & 0.34 & $-$0.19 & 0.335 \\
+\bottomrule
+\end{tabular}
+\par\smallskip
+\begin{minipage}{\linewidth}\footnotesize
+Main specification, 4{,}967 trading days from 3 January 2007 to 30 September 2026. 0/1: in the asset on days forecast bullish, in the risk-free asset on days forecast bearish; B\&H: in the asset on every day. Annualised excess return ($\times 252$), volatility ($\times\sqrt{252}$) and Sharpe ratio after transaction costs of 5 bp one-way, including the initial purchase. $\Delta$SR: Sharpe ratio of 0/1 minus B\&H; $p$: two-sided, studentized circular block bootstrap of Ledoit and Wolf (2008), block length by their Algorithm 3.1, 10{,}000 samples. $^{\dagger}$: significant at 5\% after Holm adjustment over the 22 tests.
+\end{minipage}
+\end{table}

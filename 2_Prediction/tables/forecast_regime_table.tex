@@ -1,0 +1,47 @@
+\begin{table}[H]
+\centering
+\caption{Out-of-sample regime forecasts of JM-XGB, 2007--2026}
+\label{tab:forecast_regime_table}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lcccccccccc}
+\toprule
+ & & & Bearish & Switches & \multicolumn{2}{c}{Avg. duration (days)} & \multicolumn{2}{c}{Excess return (\% ann.)} & \multicolumn{2}{c}{Volatility (\% ann.)} \\
+\cmidrule(lr){6-7}\cmidrule(lr){8-9}\cmidrule(lr){10-11}
+Asset & $h^*$ & $\tilde\lambda^*$ & days (\%) & per year & Bullish & Bearish & Bullish & Bearish & Bullish & Bearish \\
+\midrule
+ConsDisc & 8 & 31.6 & 28.4 & 4.2 & 85 & 34 & 10.0 & 14.9 & 17.0 & 33.8 \\
+ConsStap & 8 & 24.7 & 27.6 & 5.3 & 68 & 26 & 4.8 & 17.8 & 11.9 & 20.6 \\
+Energy & 2 & 56.2 & 57.1 & 9.2 & 23 & 31 & 12.5 & 7.1 & 22.8 & 33.5 \\
+Financials & 8 & 31.6 & 34.9 & 4.6 & 70 & 38 & 6.1 & 11.6 & 20.2 & 43.8 \\
+HealthCare & 8 & 43.9 & 43.6 & 5.0 & 56 & 44 & 9.1 & 11.0 & 13.6 & 21.3 \\
+Industrials & 8 & 31.6 & 30.5 & 4.2 & 82 & 36 & 10.8 & 9.2 & 15.7 & 31.1 \\
+InfoTech & 0 & 17.8 & 22.2 & 16.6 & 23 & 7 & 12.5 & 35.9 & 19.4 & 35.5 \\
+Materials & 8 & 17.8 & 30.9 & 4.9 & 70 & 32 & 5.1 & 16.8 & 18.1 & 33.7 \\
+CommServ & 0 & 100 & 30.0 & 11.1 & 32 & 14 & 8.1 & 13.7 & 16.6 & 30.8 \\
+Utilities & 4 & 13.9 & 31.8 & 6.8 & 50 & 23 & 5.8 & 12.0 & 14.7 & 26.8 \\
+\midrule
+LargeCap & 8 & 17.8 & 23.6 & 4.2 & 90 & 29 & 10.7 & 11.2 & 13.4 & 32.5 \\
+\midrule
+MidCap & 8 & 13.9 & 31.2 & 5.5 & 62 & 28 & 7.7 & 15.1 & 16.2 & 31.9 \\
+SmallCap & 8 & 31.6 & 27.5 & 3.9 & 92 & 35 & 13.6 & -2.0 & 18.7 & 36.9 \\
+EAFE & 8 & 5.89 & 34.3 & 5.3 & 62 & 33 & 6.1 & 3.8 & 13.3 & 24.2 \\
+EM & 0 & 1 & 50.5 & 25.2 & 10 & 10 & 17.2 & -4.5 & 14.8 & 23.4 \\
+AggBond & 8 & 56.2 & 43.0 & 5.1 & 56 & 42 & 2.8 & -0.5 & 4.1 & 4.8 \\
+Treasury & 2 & 31.6 & 59.0 & 11.4 & 18 & 26 & 4.0 & 0.8 & 13.5 & 13.3 \\
+HighYield & 0 & 1 & 46.3 & 17.6 & 15 & 13 & 11.7 & -5.3 & 4.2 & 7.6 \\
+Corporate & 2 & 31.6 & 50.8 & 10.3 & 24 & 24 & 3.3 & 1.6 & 5.3 & 6.2 \\
+REIT & 8 & 3.16 & 40.6 & 5.9 & 50 & 34 & 2.8 & 14.3 & 22.9 & 37.8 \\
+Commodity & 2 & 31.6 & 36.2 & 9.9 & 32 & 18 & 3.9 & 3.0 & 17.5 & 22.1 \\
+Gold & 2 & 3.7 & 66.3 & 11.6 & 15 & 29 & 12.7 & 7.9 & 18.8 & 17.4 \\
+\midrule
+Median (22) & & & 34.6 & 5.7 & 53 & 29 & 7.9 & 10.1 & 16.0 & 28.8 \\
+Min (22) & & & 22.2 & 3.9 & 10 & 7 & 2.8 & -5.3 & 4.1 & 4.8 \\
+Max (22) & & & 66.3 & 25.2 & 92 & 44 & 17.2 & 35.9 & 22.9 & 43.8 \\
+\bottomrule
+\end{tabular}
+\par\smallskip
+\begin{minipage}{\linewidth}\footnotesize
+Main specification, 4{,}967 trading days from 3 January 2007 to 30 September 2026. $h^*$: smoothing half-life chosen on 2002--2006. $\tilde\lambda^*$: median of the jump penalties chosen at the 40 refit dates (the mean of the two middle values when they differ). Bearish: smoothed bear probability above 0.5. Switches per year: days on which the forecast differs from the previous day's, divided by the number of days / 252. Duration: average length of the runs of consecutive days with the same forecast. Excess return and volatility: daily excess returns on the days forecast bullish or bearish (the forecast for day $t$ uses information up to day $t-1$), mean $\times 252$ and standard deviation $\times\sqrt{252}$. Median, min and max are taken column by column over the 22 series. No transaction costs.
+\end{minipage}
+\end{table}
