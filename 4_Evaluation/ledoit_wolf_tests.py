@@ -2,11 +2,10 @@
 ledoit_wolf_tests.py
 ====================
 Sharpe ratio difference tests with the studentized circular block bootstrap of
-Ledoit & Wolf (2008), block length by their Algorithm 3.1, next to the previous
-method (stationary bootstrap, not studentized). design_choices.md, Section 10.
+Ledoit & Wolf (2008), block length by their Algorithm 3.1. design_choices.md, Section 10.
+Thesis Table F.2 and the p-values of Table 6.4.
 
-The six comparisons, 2007-01-03 to 2026-09-30, as Shu et al. (no mandate):
-  - JM-XGB minus baseline for EW, MinVar and MV (21 assets);
+The comparisons, 2007-01-03 to 2026-09-30, as Shu et al. (no mandate):
   - JM-XGB with the 10 sectors (21 assets) minus JM-XGB with the S&P 500
     (12 assets, design_choices.md 12.2) for EW, MinVar and MV;
   - grouped EW (JM-XGB) on the sector universe (12.15) minus
@@ -17,7 +16,7 @@ The six comparisons, 2007-01-03 to 2026-09-30, as Shu et al. (no mandate):
 Comparisons already in the results file are not recomputed.
 
 The backtests are only read, not changed. Run from the project folder:
-    python 4_Evaluation/ledoit_wolf_tests.py            # all six, 3 in parallel
+    python 4_Evaluation/ledoit_wolf_tests.py            # all comparisons, 3 in parallel
 Writes results/sharpe_tests/ledoit_wolf.pkl (one row per comparison, with the
 calibration coverage of each candidate block length).
 """
@@ -39,7 +38,7 @@ sys.path.insert(0, str(PROJECT_DIR))
 import pandas as pd
 
 from src import config
-from src.evaluation import sharpe_difference_test, sharpe_difference_test_stationary
+from src.evaluation import sharpe_difference_test
 
 OUT_DIR = config.RESULTS_DIR / "sharpe_tests"
 MODELS = ["EW", "MinVar", "MV"]
@@ -49,9 +48,6 @@ def comparisons():
     main = pd.read_pickle(config.PORTFOLIO_RESULTS_FILE)
     ext = pd.read_pickle(config.RESULTS_DIR / "extensions.pkl")
     out = {}
-    for m in MODELS:
-        out[("JM-XGB vs baseline", m)] = (main[(f"{m} (JM-XGB)", False)]["excess"],
-                                          main[(m, False)]["excess"])
     for m in MODELS:
         out[("Sectors vs S&P 500", m)] = (main[(f"{m} (JM-XGB)", False)]["excess"],
                                           ext[("12 assets", False, f"{m} (JM-XGB)")]["excess"])
@@ -77,17 +73,14 @@ def comparisons():
 def run(key):
     a, b = comparisons()[key]
     t0 = time.time()
-    old = sharpe_difference_test_stationary(a, b)
     new = sharpe_difference_test(a, b)           # block length by Algorithm 3.1
-    print(f"{key}: b = {new['Block length']}, p = {new['p-value']:.3f} "
-          f"(old {old['p-value']:.3f}), {time.time() - t0:.0f}s", flush=True)
+    print(f"{key}: b = {new['Block length']}, p = {new['p-value']:.3f}, "
+          f"{time.time() - t0:.0f}s", flush=True)
     row = {"Comparison": key[0], "Model": key[1],
            "Sharpe": new["Sharpe"], "Sharpe (other)": new["Sharpe (baseline)"],
            "Difference": new["Difference"], "SE (HAC)": new["SE"],
            "LW p-value": new["p-value"], "LW CI low": new["CI low"], "LW CI high": new["CI high"],
-           "LW block length": new["Block length"],
-           "Old difference": old["Difference"], "Old p-value": old["p-value"],
-           "Old CI low": old["CI low"], "Old CI high": old["CI high"]}
+           "LW block length": new["Block length"]}
     return row, new["Coverage"].rename(key)
 
 

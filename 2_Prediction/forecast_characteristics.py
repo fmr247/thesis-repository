@@ -22,11 +22,9 @@ Section 12.21), applied to the single forecast series of the test period:
 
 Outputs:
     2_Prediction/tables/forecast_characteristics.tex
-    2_Prediction/tables/forecast_regime_table.tex      (the combined evaluation table)
     2_Prediction/tables/forecast_conditional_returns.tex
     2_Prediction/tables/forecast_sector_agreement.tex
     2_Prediction/tables/forecast_bear_sector_distribution.tex
-    2_Prediction/plots/chosen_jump_penalty_heatmap.pdf
     2_Prediction/plots/bear_sector_count.pdf
     results/forecast_characteristics.pkl
 
@@ -44,7 +42,6 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
-from matplotlib.colors import BoundaryNorm, ListedColormap
 
 from src import config
 from src.data import load_processed
@@ -55,10 +52,9 @@ OUT_FILE = config.RESULTS_DIR / "forecast_characteristics.pkl"
 D = config.TRADING_DAYS
 LAMBDAS = list(config.JUMP_PENALTIES)
 
-# One-hue sequential ramp, light -> dark, one step per candidate penalty (ordered categories).
+# One-hue blue ramp, light -> dark (Figure 5.5 uses two of its shades).
 BLUES = ["#cce3fd", "#b6d5f8", "#9dc8f7", "#6aabf1", "#519ced",
          "#338ced", "#2370cd", "#1b64be", "#0f4a96", "#0e3d7e"]
-INK, MUTED = "#1f1f1f", "#6b6b6b"
 
 
 def name(a):
@@ -241,100 +237,8 @@ def asset_latex(t):
     return "\n".join(lines) + "\n"
 
 
-def combined_latex(t):
-    """The single evaluation table: selection, persistence and conditional excess returns."""
-    cols = ["Bear share (%)", "Switches per year", "Bull duration", "Bear duration",
-            "Bull mean (%)", "Bear mean (%)", "Bull vol (%)", "Bear vol (%)"]
-    summary = t[cols].agg(["median", "min", "max"])
-    lines = [
-        r"\begin{table}[H]",
-        r"\centering",
-        r"\caption{Out-of-sample regime forecasts of JM-XGB, 2007--2026}",
-        r"\label{tab:forecast_regime_table}",
-        r"\small",
-        r"\setlength{\tabcolsep}{4pt}",
-        r"\begin{tabular}{lcccccccccc}",
-        r"\toprule",
-        r" & & & Bearish & Switches & \multicolumn{2}{c}{Avg. duration (days)}"
-        r" & \multicolumn{2}{c}{Excess return (\% ann.)} & \multicolumn{2}{c}{Volatility (\% ann.)} \\",
-        r"\cmidrule(lr){6-7}\cmidrule(lr){8-9}\cmidrule(lr){10-11}",
-        r"Asset & $h^*$ & $\tilde\lambda^*$ & days (\%) & per year & Bullish & Bearish"
-        r" & Bullish & Bearish & Bullish & Bearish \\",
-        r"\midrule",
-    ]
-    for i, (a, r) in enumerate(t.iterrows()):
-        if i in (10, 11):
-            lines.append(r"\midrule")
-        lines.append(
-            f"{name(a)} & {int(r['Half-life'])} & {fmt_lam(r['Median penalty'])} & "
-            f"{r['Bear share (%)']:.1f} & {r['Switches per year']:.1f} & "
-            f"{r['Bull duration']:.0f} & {r['Bear duration']:.0f} & "
-            f"{r['Bull mean (%)']:.1f} & {r['Bear mean (%)']:.1f} & "
-            f"{r['Bull vol (%)']:.1f} & {r['Bear vol (%)']:.1f} \\\\")
-    lines.append(r"\midrule")
-    for stat in ["median", "min", "max"]:
-        s = summary.loc[stat]
-        lines.append(f"{stat.capitalize()} (22) & & & {s['Bear share (%)']:.1f} & {s['Switches per year']:.1f} & "
-                     f"{s['Bull duration']:.0f} & {s['Bear duration']:.0f} & "
-                     f"{s['Bull mean (%)']:.1f} & {s['Bear mean (%)']:.1f} & "
-                     f"{s['Bull vol (%)']:.1f} & {s['Bear vol (%)']:.1f} \\\\")
-    lines += [
-        r"\bottomrule",
-        r"\end{tabular}",
-        r"\par\smallskip",
-        r"\begin{minipage}{\linewidth}\footnotesize",
-        r"Main specification, 4{,}967 trading days from 3 January 2007 to 30 September 2026."
-        r" $h^*$: smoothing half-life chosen on 2002--2006. $\tilde\lambda^*$: median of the jump"
-        r" penalties chosen at the 40 refit dates (the mean of the two middle values when they"
-        r" differ). Bearish: smoothed bear probability above 0.5. Switches per year: days on which"
-        r" the forecast differs from the previous day's, divided by the number of days / 252."
-        r" Duration: average length of the runs of consecutive days with the same forecast."
-        r" Excess return and volatility: daily excess returns on the days forecast bullish or"
-        r" bearish (the forecast for day $t$ uses information up to day $t-1$), mean $\times 252$"
-        r" and standard deviation $\times\sqrt{252}$. Median, min and max are taken column by"
-        r" column over the 22 series. No transaction costs.",
-        r"\end{minipage}",
-        r"\end{table}",
-    ]
-    return "\n".join(lines) + "\n"
-
-
 # =============================================================================
-# 2. Heatmap of the chosen jump penalty
-# =============================================================================
-def heatmap(lam, path):
-    codes = lam.T.apply(lambda col: col.map({l: i for i, l in enumerate(LAMBDAS)})).to_numpy(float)
-    n_assets, n_refits = codes.shape
-    cmap = ListedColormap(BLUES)
-    norm = BoundaryNorm(np.arange(-0.5, len(LAMBDAS)), cmap.N)
-
-    fig, ax = plt.subplots(figsize=(10, 6.2))
-    im = ax.pcolormesh(codes, cmap=cmap, norm=norm, edgecolors="white", linewidth=1.0)
-    ax.set_ylim(n_assets, 0)                                         # first asset at the top
-    ax.set_yticks(np.arange(n_assets) + 0.5)
-    ax.set_yticklabels([name(a) for a in lam.columns], fontsize=8, color=INK)
-    years = lam.index.year
-    ticks = [i for i, d in enumerate(lam.index) if d.month == 1 and years[i] % 2 == 1]
-    ax.set_xticks(np.array(ticks) + 0.5)
-    ax.set_xticklabels([str(years[i]) for i in ticks], fontsize=8, color=INK)
-    ax.set_xlabel("Refit date (semiannual; labels at January refits)", fontsize=9, color=MUTED)
-    for y in (10, 11):                                               # sectors | LargeCap | others
-        ax.axhline(y, color=INK, lw=1.2)
-    ax.tick_params(length=0)
-    for s in ax.spines.values():
-        s.set_visible(False)
-    cb = fig.colorbar(im, ax=ax, ticks=range(len(LAMBDAS)), fraction=0.035, pad=0.02)
-    cb.ax.set_yticklabels([fmt_lam(l) for l in LAMBDAS], fontsize=8)
-    cb.set_label(r"Chosen jump penalty $\lambda$", fontsize=9, color=MUTED)
-    cb.outline.set_visible(False)
-    cb.ax.tick_params(length=0)
-    fig.tight_layout()
-    fig.savefig(path, bbox_inches="tight")
-    plt.close(fig)
-
-
-# =============================================================================
-# 3. Differences across the sectors
+# 2. Differences across the sectors
 # =============================================================================
 def sector_statistics(bear, sectors):
     bs = bear[sectors]
@@ -455,13 +359,11 @@ if __name__ == "__main__":
     TABLE_DIR.mkdir(exist_ok=True)
     PLOT_DIR.mkdir(exist_ok=True)
     (TABLE_DIR / "forecast_characteristics.tex").write_text(asset_latex(t))
-    (TABLE_DIR / "forecast_regime_table.tex").write_text(combined_latex(t))
     counts = pattern_counts(t, sectors)
     (TABLE_DIR / "forecast_conditional_returns.tex").write_text(conditional_latex(t, counts))
     h_dist = halflife.value_counts().reindex(config.SMOOTHING_HALFLIVES, fill_value=0)
     (TABLE_DIR / "forecast_sector_agreement.tex").write_text(sector_latex(differ, summary, bear))
     (TABLE_DIR / "forecast_bear_sector_distribution.tex").write_text(distribution_latex(dist, summary))
-    heatmap(lam, PLOT_DIR / "chosen_jump_penalty_heatmap.pdf")
     count_figure(n_bear, bear[config.BENCHMARK], PLOT_DIR / "bear_sector_count.pdf")
     pd.to_pickle({"per_asset": t, "summary_across_assets": t[SUMMARY_COLS].agg(["median", "min", "max"]),
                   "differs_from_sp500": differ, "sector_summary": summary, "bear_sector_distribution": dist,

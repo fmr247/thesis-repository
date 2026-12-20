@@ -1,0 +1,7 @@
+Bear sectors,Days,Share of days,Sectors held by A,Cash rule active (share of these days),Active return after costs (sum),Active return before costs (sum),Cost difference (sum),Share of total active return after costs
+8,261,0.052547,2,0.662835,-0.125142,-0.098150,-0.026992,0.963453
+9,199,0.040064,1,0.884422,0.033881,0.064714,-0.030833,-0.260845
+10,150,0.030199,10,0.926667,-0.018778,0.000000,-0.018778,0.144569
+≥ 8 (crisis days),610,0.122811,,0.800000,-0.110039,-0.033436,-0.076603,0.847177
+< 8 (other days),4357,0.877189,,0.024329,-0.019850,0.161872,-0.181722,0.152823
+All,4967,1.000000,,0.119589,-0.129889,0.128435,-0.258325,1.000000

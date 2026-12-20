@@ -1,22 +1,21 @@
-# Missing files
+# Open points
 
-Results reported in the thesis whose code or output is not yet in this repository. To be added
-before publication.
+Every table and figure in the final thesis now has its code in this repository. The points below
+remain to be confirmed before publication. Table and figure numbers follow the final thesis.
 
-| Thesis | Content | Missing |
+## Differences from the thesis
+
+The results of Tables 5.6, E.6, 6.7, F.4, F.5, F.6, G.1 and G.2 were recomputed from the code in
+this repository (same seeds) and agree with the thesis to the printed precision, with one
+exception:
+
+| Thesis | Repository | Note |
 |---|---|---|
-| Table 5.6 | 0/1 strategy on the sector's own forecast versus on the S&P 500 forecast | Script and saved result |
-| Section 5.4.4 | Relative strength as an extra XGBoost feature (design_choices.md, Section 12.18) | Notebook/script and saved probabilities (`config.RS_DIR`). The feature itself is in `src/features.py` |
-| Figure 6.2, Table F.3 | Cash rule threshold (Section 6.5) | Script and aggregated results |
-| Figure 6.3 | Transaction costs (Section 6.5) | Script and aggregated results |
-| Table 6.8 | Sub-periods (Section 6.5) | Script and aggregated results |
-| Figures E.3, E.4 | `jmxgb_regimes.pdf`: JM-XGB forecasts drawn on the index paths | Figure script that combines the panels (needs the index data, level 2). `2_Prediction/02_xgboost.ipynb` writes one panel per series to `2_Prediction/plots/oos_sector_regimes/xgb_<name>.pdf`; to confirm whether these are the panels of E.3/E.4 |
+| Table 6.7, MV, 2017–2026: ΔSR = −0.03 | −0.0245 (`results/aggregated/table_6_7_subperiods.csv`) | The thesis value is the difference of the rounded Sharpe ratios (0.63 − 0.60); the unrounded difference rounds to −0.02 |
 
 ## To confirm
 
 | Thesis | Question |
 |---|---|
-| Figures 5.6, E.5, E.6 | Made by `thesis/figures/hmm_figures.py`? The script reads the HMM forecasts and `behaviour.pkl` written by `2_Prediction/02c_hmm.ipynb` (level 2) |
-| Figures E.1, E.2 | Panels made by `thesis/figures/jm_labels.py`? |
-| Section 6.4.4, "82 %" | Which script or table this number comes from |
-| Text numbers in Chapter 5 and Appendix E | None should come from the removed exploratory notebook `19_forecast_descriptives.ipynb`. The thesis values of Table E.3 were checked against `results/forecast_characteristics.pkl` |
+| Figures 5.2, 5.6, E.1–E.6 | The scripts run and write the named files (level 2); the files were not compared visually with the thesis figures. `thesis/figures/hmm_figures.py` needs `results/hmm_univariate/behaviour.pkl`, written by `2_Prediction/02c_hmm.ipynb` |
+| Text numbers in Chapter 5 and Appendix E | None should come from the removed exploratory notebook `19_forecast_descriptives.ipynb`. The thesis values of Tables E.1 and E.2 were checked against `results/forecast_characteristics.pkl` |

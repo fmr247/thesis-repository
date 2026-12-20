@@ -2,13 +2,12 @@
 Training- and validation-window robustness of the regime forecasts (Stage 1), design_choices.md,
 Section 11. The windows were fixed in advance; evaluating them on the forecast level (the
 measures of "Evaluating the regime forecasts") was decided on 2026-12-10, after the portfolio
-results of 11/3 were known. 5/5 is not in Section 11 and is reported as an extra.
+results of 11/3 were known. Thesis Table 5.8.
 
 Specifications (training/validation years):
     11/5  main specification (results/xgb_proba), h on 2002-2006, lambda on the preceding 5 years
-    11/3  the same probabilities, h on 2004-2006, lambda on the preceding 3 years
     8/5   results/robustness_8_5/xgb_proba (run_window_forecasts.py), otherwise as 11/5
-    5/5   results/robustness_5_5/xgb_proba, otherwise as 11/5 (not decided in advance)
+    11/3  the same probabilities as 11/5, h on 2004-2006, lambda on the preceding 3 years
 
 For each: the forecast characteristics (2_Prediction/forecast_characteristics.py), sector
 agreement, conditional return and volatility tests with Holm (4_Evaluation/forecast_inference.py),
@@ -19,7 +18,7 @@ specification).
 Outputs: results/window_forecast_robustness.pkl,
          2_Prediction/tables/window_forecast_robustness.tex
 
-Run from the project folder:  python 2_Prediction/window_forecast_robustness.py [11/5 11/3 8/5 5/5]
+Run from the project folder:  python 2_Prediction/window_forecast_robustness.py [11/5 8/5 11/3]
 """
 import sys
 from pathlib import Path
@@ -42,11 +41,9 @@ TABLE_FILE = PROJECT / "2_Prediction" / "tables" / "window_forecast_robustness.t
 
 SPECS = {
     "11/5": dict(proba_dir=config.XGB_PROBA_DIR, h_start=config.FIRST_FORECAST, val_years=5),
-    "11/3": dict(proba_dir=config.XGB_PROBA_DIR, h_start="2004-01-01", val_years=3),
     "8/5": dict(proba_dir=config.RESULTS_DIR / "robustness_8_5" / "xgb_proba",
                 h_start=config.FIRST_FORECAST, val_years=5),
-    "5/5": dict(proba_dir=config.RESULTS_DIR / "robustness_5_5" / "xgb_proba",
-                h_start=config.FIRST_FORECAST, val_years=5),
+    "11/3": dict(proba_dir=config.XGB_PROBA_DIR, h_start="2004-01-01", val_years=3),
 }
 
 
@@ -127,7 +124,7 @@ def main():
     _, excess, _, _ = load_processed()
     days = bear_main.index
 
-    specs = sys.argv[1:] or [s for s in SPECS if s != "5/5" or SPECS[s]["proba_dir"].exists()]
+    specs = sys.argv[1:] or list(SPECS)
     rows, details = {}, {}
     for s in specs:
         bear, lam, h = build_forecasts(assets, excess, **SPECS[s])

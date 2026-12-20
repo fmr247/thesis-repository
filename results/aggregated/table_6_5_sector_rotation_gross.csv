@@ -1,0 +1,7 @@
+Portfolio,Costs,Return,Volatility,Sharpe,Turnover,p-value
+"EW sectors, daily",After costs,0.100722,0.188409,0.534593,0.740626,
+"EW sectors, daily",Before costs,0.101463,0.188409,0.538526,0.740626,
+A. EW bull,After costs,0.094132,0.185688,0.506937,13.846695,
+A. EW bull,Before costs,0.107979,0.185686,0.581516,13.846695,
+"A. EW bull − EW sectors, daily",After costs,-0.006590,0.058540,-0.112572,,0.570900
+"A. EW bull − EW sectors, daily",Before costs,0.006516,0.058494,0.111398,,0.566000

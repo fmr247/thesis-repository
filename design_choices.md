@@ -236,8 +236,8 @@ For MinVar and MV the rule is applied after the optimisation.
 `3_Allocation/03a_sector_universe_backtests.ipynb` and `5_Extensions/05_extensions.ipynb` also
 compute the same portfolios without forecasts (EW: 1/N; MinVar: μ = 0.001 for all assets,
 γ = (10, 0); MV: EWM mean of excess returns with half-life 5 years, γ = (5, 0)), a 60/40 fixed-mix
-benchmark and the versions within the investment mandate (Section 12.1). These are read by the
-scripts that produce the reported tests but are not reported in the thesis.
+benchmark and the versions within the investment mandate (Section 12.1). These are not reported
+in the thesis and are not used by the reported tests.
 
 ### 9.4 Performance measures
 
@@ -300,13 +300,12 @@ correction, so they can differ from those of Section 9.4 in the third decimal.
 
 Stationary block bootstrap (Politis & Romano, 1994), mean block length 21 days, 10,000 samples,
 both series resampled on the same days; not studentised. Used for the information-ratio test of
-the sector rotation (Section 12.13) and reported next to the Ledoit–Wolf results in the saved
-test files ("Old" columns) for comparison. Code: `src/evaluation.py`,
-`sharpe_difference_test_stationary`.
+the sector rotation (Section 12.13; thesis Appendix D.3.4). Code: `src/evaluation.py`,
+`stationary_bootstrap_indices`.
 
-## 11. Robustness of the regime forecasts
+## 11. Robustness checks
 
-All variants keep the test period, the 0.5 threshold and the 5 bp cost, and are evaluated with
+**Regime forecasts** (thesis Section 5.4). All variants keep the test period, the 0.5 threshold and the 5 bp cost, and are evaluated with
 the measures of Sections 12.22–12.24 (forecast characteristics, sector agreement, conditional
 returns and volatility with Holm, relative returns, cross-sectional spread, 0/1 versus
 buy-and-hold Sharpe ratios; no Ledoit–Wolf test). Thesis Tables 5.7 and 5.8.
@@ -319,7 +318,7 @@ buy-and-hold Sharpe ratios; no Ledoit–Wolf test). Thesis Tables 5.7 and 5.8.
 - **Window lengths** (training/validation years), one dimension changed at a time:
   - 11/3: the probabilities of the main specification; h chosen on 2004-01-01 to 2006-12-31 and
     λ on the preceding 3 years.
-  - 8/5 and 5/5: new jump model labels and XGBoost forecasts with an 8- or 5-year training
+  - 8/5: new jump model labels and XGBoost forecasts with an 8-year training
     window (`2_Prediction/run_window_labels.ipynb`, `run_window_forecasts.py`); h and λ as in the
     main specification. A refit is skipped if the asset has less than 90 % of a full window.
   - Longer training windows are not possible: with data from 1990 and the first forecast in
@@ -327,9 +326,60 @@ buy-and-hold Sharpe ratios; no Ledoit–Wolf test). Thesis Tables 5.7 and 5.8.
   - Evaluation: `2_Prediction/window_forecast_robustness.py`, which also checks that the 11/5
     run reproduces the saved forecasts exactly.
 
-The robustness checks of the allocation step (thesis Section 6.5: cash rule threshold,
-transaction costs, sub-periods) are described in the thesis; their code is listed in
-`MISSING_FILES.md`.
+### 11.1 Threshold of the cash rule (comparison of the universes)
+
+**Added 2026-12-10, after the main results had been seen; written down before it was run.**
+Robustness of the comparison of the aggregate and the sector universe (Chapter 6 of the thesis)
+to the threshold of the cash rule. Thesis Section 6.5.1, Tables 6.6 and F.4, Figure 6.2.
+`3_Allocation/04_robustness.ipynb`, R1. The seven portfolios (EW, MinVar and MV in both
+universes, grouped EW); forecasts and all other settings as in the main specification. The
+sector threshold is 21/12 times the aggregate threshold, rounded down, as in the main
+specification; grouped EW counts its 12 groups and uses the aggregate threshold.
+
+| Variant | Aggregate (of 12) | Sector (of 21) | Grouped EW (of 12 groups) |
+|---|---|---|---|
+| No cash rule | – | – | – |
+| ≈ 1/6 | ≤ 2 | ≤ 3 | ≤ 2 |
+| ≈ 1/4 (main) | ≤ 3 | ≤ 5 | ≤ 3 |
+| ≈ 1/3 | ≤ 4 | ≤ 7 | ≤ 4 |
+| ≈ 1/2 | ≤ 6 | ≤ 10 | ≤ 6 |
+| Same count | ≤ 3 | ≤ 3 | ≤ 3 |
+
+Reported: Sharpe ratio, maximum drawdown and share of days fully in cash per portfolio, and the
+Sharpe difference sector minus aggregate (grouped EW minus aggregate EW). "Days in cash" is the
+share of days with a summed risky weight below 1e-9, i.e. days fully in cash, which for MinVar
+and MV can also occur without the cash rule. All variants are reported. No new significance
+tests.
+
+### 11.2 Transaction costs (comparison of the universes)
+
+**Added 2026-12-10, after the main results and Section 11.1 had been seen; written down before
+it was run.** Thesis Section 6.5.2, Table F.5, Figure 6.3. `3_Allocation/04_robustness.ipynb`,
+R2. One-way transaction cost κ = 0, 2, 10 and 20 bp (main: 5 bp), charged on the weights and
+trades of the main specification: the excess return of the main backtest minus (κ − 5 bp) ×
+turnover, which is exact. A second version, in which MinVar and MV are re-optimised with κ in the
+trading term, was also run in the working repository; it is not reported in the thesis and not
+included here. Reported: Sharpe ratio per portfolio and the Sharpe difference sector minus
+aggregate (grouped EW minus aggregate EW). No significance tests.
+
+### 11.3 Sub-periods (comparison of the universes)
+
+**Added 2026-12-10, after the main results and Sections 11.1–11.2 had been seen; written down
+before it was run.** Thesis Section 6.5.3, Table 6.7. `3_Allocation/04_robustness.ipynb`, R3.
+The main backtests of the seven portfolios are evaluated on sub-periods of the test period, in
+two splits fixed in advance:
+
+| Split | Sub-periods | Why |
+|---|---|---|
+| Three periods | 2007-01-01–2012-12-31, 2013-01-01–2019-12-31, 2020-01-01–2026-09-30 | Market phases: financial and euro crisis; calm bull market with low rates; covid, inflation and rate rises (2022) |
+| Two halves | 2007-01-01–2016-12-31, 2017-01-01–2026-09-30 | Neutral split in two halves of about 10 years, not chosen from market events |
+
+Nothing is rerun: each sub-period is a slice of the daily returns of the main backtests, so
+weights, costs and drift at the start of a sub-period are those of the main backtest. Reported
+per sub-period: annualised excess return, volatility, Sharpe ratio, maximum drawdown within the
+sub-period and share of days fully in cash, and the Sharpe difference sector minus aggregate
+(grouped EW minus aggregate EW). No significance tests: with 6–10 years per sub-period the
+standard error of an annualised Sharpe ratio is about 0.3–0.4.
 
 ## 12. Additional analyses
 
@@ -354,8 +404,8 @@ whose backtests are identical and are read by the tests).
 
 ### 12.10 Hidden Markov model benchmark
 
-A univariate Gaussian HMM per return series as a benchmark regime model (thesis Section 5.4.1 and
-Table 6.6). Code: `src/hmm.py`, `2_Prediction/02c_hmm.ipynb`, `3_Allocation/hmm_portfolios.py`,
+A univariate Gaussian HMM per return series as a benchmark regime model (thesis Section 5.4.3, Table E.7,
+Figures 5.6, E.5, E.6, and Section 6.5.4, Table 6.8). Code: `src/hmm.py`, `2_Prediction/02c_hmm.ipynb`, `3_Allocation/hmm_portfolios.py`,
 `4_Evaluation/hmm_ledoit_wolf_tests.py`.
 
 - **Model:** 2 states, each with its own mean and variance (`hmmlearn` 0.3.3, `GaussianHMM`,
@@ -375,25 +425,37 @@ Table 6.6). Code: `src/hmm.py`, `2_Prediction/02c_hmm.ipynb`, `3_Allocation/hmm_
   average excess return on the training-window days the HMM (Viterbi) assigned to the forecast
   regime, with the same floor. Ledoit–Wolf tests (Section 10.1) of the sector minus the aggregate
   universe for EW, MinVar and MV and of grouped EW minus aggregate EW, Holm-adjusted over these
-  four; and of each HMM portfolio minus its JM-XGB counterpart.
+  four; and of each HMM portfolio minus its JM-XGB counterpart (thesis footnote 10: Holm over all
+  eleven).
+- **MinVar without the cash rule** (thesis Section 6.5.4 and Table F.6; added after the results
+  had been seen, descriptive): MinVar in both universes with the cash rule dropped (min_bull = 0,
+  as "No cash rule" in Section 11.1), under JM-XGB and HMM forecasts. Ledoit–Wolf tests of sector
+  minus aggregate without the cash rule (JM-XGB and HMM), and of HMM with minus without the cash
+  rule in each universe; p-values unadjusted. Code: `4_Evaluation/minvar_cash_rule_tests.py`.
 
 ### 12.13 Sector rotation
 
-Do the forecasts help choose between sectors when no cash is held (thesis Table 6.5)? Code:
-`5_Extensions/15_sector_rotation.ipynb`.
+Do the forecasts help choose between sectors when no cash is held (thesis Section 6.4.4, Table 6.5)?
+Code: `5_Extensions/15_sector_rotation.ipynb`.
 
 - Universe: the 10 sectors, always fully invested; no risk-free asset.
 - **A. EW bull (daily):** each day, 1/N in the sectors forecast bull; 1/10 in each if none is
   bull. Benchmark: 1/10 in each sector, rebalanced daily.
-- **B. Top 3 (monthly; thesis footnote 12):** on the first trading day of each month, equal
+- **B. Top 3 (monthly; thesis footnote 9):** on the first trading day of each month, equal
   weights in the 3 sectors with the lowest bear probability; weights drift within the month.
-  Benchmarks: monthly EW and a momentum top 3 (the 3 sectors with the highest 252-day cumulative
-  log return relative to the S&P 500).
+  Benchmark: monthly EW. (The notebook also computes a momentum top 3, which is not reported.)
 - Costs 5 bp; start from cash (Section 9.2).
 - Information ratio = Sharpe ratio of the daily active return (strategy minus benchmark), tested
   against 0 with the stationary bootstrap of Section 10.2 (block 21, 10,000 samples).
 - Descriptive split of the active return between "crisis days" (at least 8 of 10 sectors
   forecast bear) and other days.
+- **Supplement (added 2026-12-17, after the results had been seen; descriptive; thesis Table 6.5,
+  before costs, and Table F.3):** A and its benchmark before transaction costs (saved weights times asset excess returns, without the
+  5 bp cost term), with the IR test above; and the crisis days by number of bear sectors (8, 9,
+  10): days, sectors held by A, share of days with the cash rule of the main portfolios active
+  (fewer than 6 of the 21 assets bull), and the active return after and before costs. Code:
+  `5_Extensions/scripts/sector_rotation_costs.py`, from the saved backtests; nothing is
+  re-estimated or re-optimised.
 
 ### 12.15 Grouped EW
 
@@ -410,8 +472,18 @@ group. Cash rule: 3 or fewer of the 12 groups bull. Code: `src/portfolios.py`, `
 RS_{i,t} = Σ_{s=t−125}^{t} [ln(1 + r_{i,s}) − ln(1 + r_{S&P 500,s})] on total returns (126
 trading days), lagged one day like the other features, added to XGBoost for each sector (14
 features). The jump model labels, XGBoost settings, refits and the choice of h and λ are those of
-Sections 4–7. Thesis Section 5.4.4 (exploratory). Feature: `src/features.py`,
-`relative_strength`. The notebook is listed in `MISSING_FILES.md`.
+Sections 4–7; the other 12 assets keep their main forecasts. **Added 2026-12-06, after the main
+results had been seen. Exploratory.** Thesis Section 6.5.5 and Appendix G. Feature:
+`src/features.py`, `relative_strength`.
+
+- Forecasts and Table G.1 (agreement with the main forecasts; Sharpe ratios of buy-and-hold and
+  of the 0/1 strategy on the main and on the RS forecast, as in Section 12.24):
+  `5_Extensions/20_relative_strength.ipynb`. Probabilities and forecasts in
+  `results/relative_strength/`.
+- Portfolios and Table G.2: the seven portfolios with the RS forecasts of the sectors (and their
+  chosen λ, also for the regime means of MV), all other settings as in the main specification;
+  the aggregate portfolios are those of the main specification.
+  `5_Extensions/21_relative_strength_portfolios.ipynb`.
 
 ### 12.21 Characteristics of the jump model labels
 
@@ -426,7 +498,7 @@ statistics.
 
 ### 12.22 Characteristics of the out-of-sample forecasts
 
-Per series over the test period (thesis Tables E.1, E.3, E.4, Figure 5.5): chosen h; median,
+Per series over the test period (thesis Tables E.1, E.2, E.4, Figure 5.5): chosen h; median,
 minimum and maximum of the 40 chosen λ; share of bear days; switches (total and per 252 days);
 average length of bull and bear runs (runs cut by the ends of the test period are included);
 annualised mean (× 252) and volatility (ddof = 1, × √252) of daily excess returns on bull- and
@@ -437,7 +509,7 @@ of days with all sectors bull, all bear or both; number of bear sectors per day.
 
 ### 12.23 Economic relevance of the forecasts: inference
 
-Thesis Tables E.5 and E.7A. Code: `4_Evaluation/forecast_inference.py`.
+Thesis Section 5.3.1 and Tables E.2 (tests), E.5 and 5.8. Code: `4_Evaluation/forecast_inference.py`.
 
 - **Conditional excess returns** (22 series): regime separation test of Section 10; 95 %
   interval ± 1.96 SE; two-sided normal p-value; Holm over the 22 series. Lags 21 and 63 as
@@ -453,7 +525,7 @@ Thesis Tables E.5 and E.7A. Code: `4_Evaluation/forecast_inference.py`.
 
 ### 12.24 Single-asset performance: 0/1 versus buy-and-hold
 
-Thesis Tables 5.5, E.2 and E.6. Both strategies are run through the portfolio backtest with one
+Thesis Tables 5.5 and E.3. Both strategies are run through the portfolio backtest with one
 risky asset (0/1: weight 1 when forecast bull, else 0; buy-and-hold: weight 1), so both start in
 cash and pay 5 bp on the first day, and are measured as in Section 9.4. Sharpe ratio differences:
 Ledoit–Wolf test of Section 10.1 with the same settings; Holm over the 22 tests. Code:
@@ -461,7 +533,7 @@ Ledoit–Wolf test of Section 10.1 with the same settings; Holm over the 22 test
 
 ### 12.27 Common sector forecast: assets or information?
 
-Thesis Table 6.4 and Section 6.4.4. Separates the effect of the assets from that of the sector
+Thesis Section 6.4.2 and Table 6.4 (cash-rule days: Section 6.4.3). Separates the effect of the assets from that of the sector
 forecasts:
 
 | Portfolio | Risky assets | US large-cap forecast | Cash rule |
@@ -475,6 +547,26 @@ excess return on the training-window days that the S&P 500's jump model (with th
 chosen λ) labelled bull or bear, selected by the S&P 500's forecast. Ledoit–Wolf tests of B − A
 and C − B for EW, MinVar and MV. Code: `5_Extensions/scripts/common_sector_forecast.py`,
 `4_Evaluation/ledoit_wolf_tests.py`, `4_Evaluation/assets_vs_forecasts_table.py`.
+
+### 12.28 Single-asset timing of the sectors: own forecast or LargeCap forecast?
+
+**Added 2026-12-13, after the main results and Sections 12.24 and 12.27 had been seen.
+Mechanism analysis:** it explains the single-asset results of Section 12.24 and does not
+replace them. Thesis Tables 5.6 and E.6.
+
+**Specification.** A third strategy, *0/1 index*, for each of the 10 sectors: in the sector on
+days the LargeCap (S&P 500) JM-XGB forecast is bullish, in the risk-free asset otherwise. The
+backtest, timing, 5 bp costs and measures are those of Section 12.24. Compared with the 0/1
+strategy on the sector's own forecast (*0/1 own*); the two differ only on the days on which the
+two forecasts disagree.
+
+**Reported:** per sector, Sharpe ratio and maximum drawdown of 0/1 index and 0/1 own, the
+difference own − index, and the median over the 10 sectors. **Tests** (added 2026-12-13, after
+the table had been seen): Sharpe ratio of 0/1 own minus 0/1 index per sector, Ledoit–Wolf as
+Section 10.1, Holm over the 10 sectors. Cached per sector in
+`results/sharpe_tests/single_asset_own_vs_index/` (`python 4_Evaluation/single_asset_performance.py
+--tests-index`). Tables: `4_Evaluation/tables/single_asset_own_vs_index.tex` (Table 5.6) and
+`single_asset_own_vs_index_tests.tex` (Table E.6).
 
 ## 13. Distributed files and open points
 
@@ -495,8 +587,10 @@ were found when this repository was prepared. The implementation has not been ch
    over all series and windows (`regime_characteristics.pkl`, `persistence`); the two-step
    medians differ slightly (e.g. bull duration 290 instead of 315 days at λ = 100, switches 28.4
    instead of 28.3 at λ = 0).
-2. **Sharpe ratios in Tables 6.2/6.6 and F.1/E.7B.** MinVar, sector universe: 0.892 in Tables 6.2
-   and 6.6 (Section 9.4, ddof = 1) and 0.893 in Tables F.1 and E.7B (Section 10.1, no
-   degrees-of-freedom correction). Both are correct for their definition.
-3. **Allocation robustness, Table 5.6, Figures E.3/E.4 and Section 5.4.4.** The code is not yet
-   in the repository (`MISSING_FILES.md`).
+2. **Sharpe ratios in Table F.2.** The Ledoit–Wolf test (Section 10.1) computes Sharpe ratios
+   without degrees-of-freedom correction; MinVar, sector universe: 0.893 in
+   `results/sharpe_tests/ledoit_wolf.pkl` against 0.892 in Tables 6.2, 6.8 and F.2 (Section 9.4,
+   ddof = 1). The differences ΔSR and the tests are unaffected at the reported precision.
+3. **Laura's saved results.** The test results of Table E.6 and the relative-strength
+   forecasts of Appendix G were recomputed for this repository with the code of the working
+   repository (same seeds); see `MISSING_FILES.md` for any differences from the thesis.

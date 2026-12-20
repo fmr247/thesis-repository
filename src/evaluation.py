@@ -7,8 +7,7 @@ Used by the scripts in 4_Evaluation/ and by several notebooks:
 
 1. sharpe_difference_test  is the Sharpe ratio of one strategy higher than another's?
                            (studentized circular block bootstrap, Ledoit & Wolf, 2008,
-                           block length by their Algorithm 3.1; the previous method,
-                           sharpe_difference_test_stationary, is kept for comparison)
+                           block length by their Algorithm 3.1)
 2. regime_separation       do bull and bear forecasts separate the returns?
                            (difference in means with Newey-West standard errors)
 3. forecast_correlation    correlation between return forecasts and realised returns
@@ -58,39 +57,6 @@ def _paired_array(a, b):
     if a.isna().any() or b.isna().any():
         raise ValueError("The two return series must not contain missing values.")
     return np.column_stack([a.to_numpy(dtype=float), b.to_numpy(dtype=float)])
-
-
-def sharpe_difference_test_stationary(a, b, block_length=21, n_boot=10_000,
-                                      seed=config.RANDOM_STATE):
-    """
-    Stationary bootstrap (design_choices.md, Section 10.2). Not studentized.
-
-    Test H0: Sharpe(a) = Sharpe(b) with the stationary bootstrap (Politis &
-    Romano, 1994; mean block length 21 days), both series resampled on the same
-    days. p-value: share of the bootstrap differences, centred on the observed
-    difference, at least as far from 0 as the observed difference (two-sided,
-    'basic' bootstrap). Confidence interval: percentiles of the bootstrap
-    differences.
-    """
-    x = _paired_array(a, b)
-    observed = annual_sharpe(x)
-    diff = observed[0] - observed[1]
-
-    rng = np.random.default_rng(seed)
-    boot = np.empty(n_boot)
-    for i in range(n_boot):
-        s = annual_sharpe(x[stationary_bootstrap_indices(len(x), block_length, rng)])
-        boot[i] = s[0] - s[1]
-
-    centred = boot - diff
-    return {
-        "Sharpe": observed[0],
-        "Sharpe (baseline)": observed[1],
-        "Difference": diff,
-        "CI low": np.quantile(boot, 0.025),
-        "CI high": np.quantile(boot, 0.975),
-        "p-value": np.mean(np.abs(centred) >= abs(diff)),
-    }
 
 
 # -----------------------------------------------------------------------------

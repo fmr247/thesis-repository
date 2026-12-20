@@ -1,0 +1,26 @@
+\begin{table}[H]
+\centering
+\caption{Sharpe ratio tests: 0/1 strategy on the sector's own forecast minus on the LargeCap forecast, 2007--2026}
+\label{tab:single_asset_own_vs_index_tests}
+\small
+\begin{tabular}{lrcrrr}
+\toprule
+Sector & $\Delta$SR & 95\% CI & $p$ & Holm $p$ & Block \\
+\midrule
+ConsDisc & $-$0.067 & [$-$0.311, 0.178] & 0.596 & 1.000 & 21 \\
+ConsStap & $-$0.217 & [$-$0.514, 0.079] & 0.151 & 1.000 & 5 \\
+Energy & $-$0.001 & [$-$0.353, 0.351] & 0.995 & 1.000 & 5 \\
+Financials & $-$0.173 & [$-$0.491, 0.146] & 0.287 & 1.000 & 5 \\
+HealthCare & $-$0.130 & [$-$0.441, 0.181] & 0.412 & 1.000 & 2 \\
+Industrials & $-$0.015 & [$-$0.304, 0.275] & 0.921 & 1.000 & 63 \\
+InfoTech & $-$0.306 & [$-$0.642, 0.030] & 0.071 & 0.708 & 5 \\
+Materials & $-$0.150 & [$-$0.423, 0.123] & 0.275 & 1.000 & 1 \\
+CommServ & $-$0.114 & [$-$0.421, 0.193] & 0.459 & 1.000 & 1 \\
+Utilities & $-$0.050 & [$-$0.377, 0.277] & 0.771 & 1.000 & 1 \\
+\bottomrule
+\end{tabular}
+\par\smallskip
+\begin{minipage}{\linewidth}\footnotesize
+$\Delta$SR: annualised Sharpe ratio of the 0/1 strategy on the sector's own JM-XGB forecast minus the 0/1 strategy on the LargeCap (S\&P 500) forecast, excess returns after 5 bp costs (Table~\ref{tab:single_asset_own_vs_index}). Studentized circular block bootstrap of the paired daily excess returns (Ledoit and Wolf, 2008), block length by their Algorithm 3.1, 10{,}000 samples; symmetric 95\% interval and two-sided $p$. Holm: adjusted over the 10 sectors.
+\end{minipage}
+\end{table}

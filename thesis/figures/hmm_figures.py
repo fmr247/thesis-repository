@@ -12,6 +12,12 @@ Writes, next to this file:
     hmm_sector_results.pdf/.png       the two figures above in one
     hmm_sectors/<sector>.pdf          bull/bear forecasts behind the total-return index
     hmm_sector_regimes.pdf            the ten sector figures, one per page
+    hmm_sector_regimes_all.pdf        the ten sectors in one figure, whole test period (thesis Figure E.5)
+    hmm_other_regimes_all.pdf         the 12 other assets (LargeCap first) in one figure (Figure E.6)
+    jmxgb_sector_regimes_all.pdf      as hmm_sector_regimes_all, with the JM-XGB forecasts (Figure E.3)
+    jmxgb_other_regimes_all.pdf       as hmm_other_regimes_all, with the JM-XGB forecasts (Figure E.4)
+
+Only the last four are thesis figures.
 """
 
 import sys
@@ -19,6 +25,7 @@ from pathlib import Path
 
 import matplotlib.dates as mdates
 import matplotlib.pyplot as plt
+import matplotlib.ticker as mticker
 import numpy as np
 import pandas as pd
 from matplotlib.backends.backend_pdf import PdfPages
@@ -32,6 +39,7 @@ sys.path.insert(0, str(PROJECT_DIR))
 
 from src import config  # noqa: E402
 from src.data import load_processed  # noqa: E402
+from src.prediction import REGIME_COLORS, RETURN_COLOR  # noqa: E402
 
 # ----------------------------------------------------------------------------- style
 INK, MUTED, GRID = "#1b2f3d", "#4f5f68", "#e3e6e8"
@@ -193,5 +201,87 @@ with PdfPages(OUT / "hmm_sector_regimes.pdf") as pdf:
             fig.savefig(OUT / "hmm_sectors" / f"{name}.png", bbox_inches="tight")
         pdf.savefig(fig, bbox_inches="tight")
         plt.close(fig)
+
+# ----------------------------------------------------------------------------- 5. All sectors
+# The ten sector figures of step 4 in one figure: one panel per sector over the whole test
+# period, in the look of the other thesis figures (serif, small text, 7.2 inches wide).
+GRID_STYLE = {"font.family": "serif", "font.size": 8, "axes.edgecolor": "#c5cdd1",
+              "axes.spines.left": True, "axes.spines.bottom": True,
+              "axes.spines.top": True, "axes.spines.right": True,
+              "text.color": "black", "axes.labelcolor": "black",
+              "xtick.color": MUTED, "ytick.color": MUTED}
+
+def regimes_grid(assets, name, height, line_label, bear_forecasts=None, years_on_every_row=True,
+                 colors=(BULL, BEAR, INK)):
+    """One panel per asset over the whole test period: the total-return index (log scale,
+    rebased to 1) with the bull and bear forecasts as bands behind it, two columns.
+    bear_forecasts: DataFrame of bool (days x assets); the HMM forecasts if None.
+    colors: (bull band, bear band, line)."""
+    bull_c, bear_c, line_c = colors
+    if bear_forecasts is None:
+        bear_forecasts = forecasts["bear"]
+    nrows = -(-len(assets) // 2)
+    with plt.rc_context(GRID_STYLE):
+        fig, axes = plt.subplots(nrows, 2, figsize=(7.2, height), sharex=True)
+        for ax, s in zip(axes.flat, assets):
+            b = bear_forecasts[s]
+            idx = (1 + returns[s].loc[b.index]).cumprod()
+            idx = idx / idx.iloc[0]
+            run_id = (b != b.shift()).cumsum()
+            edges = list(b.index) + [b.index[-1] + pd.Timedelta(days=1)]
+            for _, run in b.groupby(run_id):
+                right = edges[b.index.get_loc(run.index[-1]) + 1]
+                ax.axvspan(run.index[0], right, color=bear_c if run.iloc[0] else bull_c, lw=0)
+            ax.plot(idx.index, idx, color=line_c, lw=0.7)
+            ax.axhline(1, color=MUTED, lw=0.6, ls="--")
+            ax.set_yscale("log")
+            # Ticks at 1, 2, 5, 10, ...; finer (1, 1.5, 2, 3, ...) when the index moves within a
+            # narrow range (e.g. AggBond), so every panel shows at least two values.
+            narrow = idx.max() / idx.min() < 4
+            subs = (1, 1.5, 2, 3, 5, 7) if narrow else (1, 2, 5)
+            ax.yaxis.set_major_locator(mticker.LogLocator(base=10, subs=subs))
+            ax.yaxis.set_major_formatter(lambda v, _: f"{v:g}")
+            ax.yaxis.set_minor_locator(mticker.NullLocator())
+            ax.set_xlim(b.index[0], b.index[-1])
+            ax.xaxis.set_major_locator(mdates.YearLocator(4))
+            ax.xaxis.set_major_formatter(mdates.DateFormatter("%Y"))
+            if years_on_every_row:
+                ax.tick_params(axis="x", labelbottom=True)
+            ax.tick_params(which="both", length=2, labelsize=7.5)
+            ax.set_title(config.ABBREVIATIONS[s], loc="left", fontsize=8.5)
+        for ax in axes.flat[len(assets):]:          # an odd number of assets: no empty panel
+            ax.set_visible(False)
+        fig.supylabel("Total-return index (log scale, rebased to 1)", fontsize=8)
+        fig.legend(handles=[Line2D([], [], color=line_c, lw=1, label=line_label),
+                            Patch(facecolor=bull_c, label="Bull forecast"),
+                            Patch(facecolor=bear_c, label="Bear forecast")],
+                   loc="lower center", ncol=3, frameon=False, prop={"family": "serif", "size": 8},
+                   bbox_to_anchor=(0.5, 0.0), handlelength=1.4, columnspacing=1.4)
+        fig.subplots_adjust(left=0.09, right=0.98, top=0.97, bottom=0.6 / height,
+                            hspace=0.45 if years_on_every_row else 0.38, wspace=0.18)
+        fig.savefig(OUT / f"{name}.pdf", bbox_inches="tight")
+        plt.close(fig)
+
+
+regimes_grid(sectors, "hmm_sector_regimes_all", 8.6, "Sector total-return index")
+
+# ----------------------------------------------------------------------------- 6. Other assets
+# The 12 non-sector assets, LargeCap first, then in the order of the thesis tables.
+other_assets = [config.BENCHMARK] + [a for a in config.ABBREVIATIONS
+                                     if a in forecasts["bear"].columns
+                                     and a not in sectors and a != config.BENCHMARK]
+regimes_grid(other_assets, "hmm_other_regimes_all", 9.8, "Total-return index")
+
+# ----------------------------------------------------------------------------- 7. JM-XGB
+# The same two figures with the JM-XGB forecasts of the main specification
+# (results/forecasts/regime_forecasts.pkl, written by 2_Prediction/02_xgboost.ipynb).
+jmxgb_bear = pd.read_pickle(config.REGIME_FORECASTS_FILE)["bear"].astype(bool)
+assert jmxgb_bear.index.equals(forecasts["bear"].index), "JM-XGB and HMM test days differ"
+# The colours of the other JM-XGB figures (src/prediction.py): blue line, light bands.
+JM_COLORS = (REGIME_COLORS[False], REGIME_COLORS[True], RETURN_COLOR)
+regimes_grid(sectors, "jmxgb_sector_regimes_all", 8.6, "Sector total-return index",
+             bear_forecasts=jmxgb_bear, colors=JM_COLORS)
+regimes_grid(other_assets, "jmxgb_other_regimes_all", 9.8, "Total-return index",
+             bear_forecasts=jmxgb_bear, colors=JM_COLORS)
 
 print("Saved the HMM figures to", OUT)

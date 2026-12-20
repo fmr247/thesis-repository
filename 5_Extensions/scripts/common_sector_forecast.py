@@ -92,21 +92,11 @@ def main():
 
     table = pd.DataFrame({k: pd.concat([performance(v), extra(v)]) for k, v in port.items()}).T
 
-    periods = {"2007–2023": (config.TEST_START, "2023-12-31"),
-               "2024–2026": (config.POST_SHU_START, config.TEST_END)}
-    sub = {}
-    for k, v in port.items():
-        for p, (s, e) in periods.items():
-            sub[k + (p,)] = performance({x: y.loc[s:e] for x, y in v.items()})[["Sharpe", "MDD"]]
-    sub = pd.DataFrame(sub).T
-
     res["table"] = table
-    res["subperiods"] = sub
     pd.to_pickle(res, OUT_FILE)
 
     pd.set_option("display.width", 200)
     print(table.round(3).to_string())
-    print(sub.unstack(level=2).round(3).to_string())
 
 
 if __name__ == "__main__":

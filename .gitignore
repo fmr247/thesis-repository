@@ -242,6 +242,7 @@ results/grouped_ew.pkl
 results/common_sector_forecast.pkl
 results/sector_rotation/
 results/hmm_univariate/portfolios.pkl
+results/relative_strength/universe_portfolios.pkl
 
 # Jump model labels of other training windows (large; regenerate with run_window_labels.ipynb)
 results/robustness_*/jm_labels/
@@ -253,9 +254,13 @@ results/robustness_*/jm_labels/
 2_Prediction/plots/macro_features.pdf
 2_Prediction/plots/chosen_jump_penalty.pdf
 2_Prediction/plots/oos_sector_regimes/
+2_Prediction/plots/tree_example/
 3_Allocation/plots/
 4_Evaluation/plots/
 5_Extensions/plots/
 thesis/figures/*.pdf
 thesis/figures/*.png
 thesis/figures/hmm_sectors*/
+
+# Written by 5_Extensions/17_grouped_ew.ipynb when rerun; not used by the reported results
+results/grouped_ew_tables.pkl

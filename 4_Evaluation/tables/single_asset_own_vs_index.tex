@@ -1,0 +1,31 @@
+\begin{table}[H]
+\centering
+\caption{Performance metrics: 0/1 strategy on the sector's own forecast versus on the LargeCap forecast (2007--2026)}
+\label{tab:single_asset_own_vs_index}
+\small
+\begin{tabular}{lcccccc}
+\toprule
+ & \multicolumn{3}{c}{Sharpe ratio} & \multicolumn{3}{c}{Max. drawdown (\%)} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+Sector & 0/1 index & 0/1 own & $\Delta$SR & 0/1 index & 0/1 own & $\Delta$MDD \\
+\midrule
+ConsDisc & 0.55 & 0.48 & $-$0.07 & $-$27.1 & $-$24.8 & 2.3 \\
+ConsStap & 0.54 & 0.32 & $-$0.22 & $-$14.8 & $-$16.3 & $-$1.5 \\
+Energy & 0.33 & 0.33 & 0.00 & $-$60.1 & $-$34.9 & 25.3 \\
+Financials & 0.40 & 0.23 & $-$0.17 & $-$30.6 & $-$34.4 & $-$3.7 \\
+HealthCare & 0.61 & 0.48 & $-$0.13 & $-$21.5 & $-$19.9 & 1.7 \\
+Industrials & 0.57 & 0.56 & $-$0.01 & $-$23.2 & $-$23.2 & 0.0 \\
+InfoTech & 0.83 & 0.52 & $-$0.31 & $-$30.2 & $-$46.4 & $-$16.2 \\
+Materials & 0.37 & 0.22 & $-$0.15 & $-$30.5 & $-$35.1 & $-$4.5 \\
+CommServ & 0.48 & 0.37 & $-$0.11 & $-$31.5 & $-$35.9 & $-$4.4 \\
+Utilities & 0.35 & 0.30 & $-$0.05 & $-$24.6 & $-$22.5 & 2.1 \\
+\midrule
+Median & 0.51 & 0.35 & $-$0.12 & $-$28.6 & $-$29.6 & $-$0.7 \\
+\bottomrule
+\end{tabular}
+\par\smallskip
+
+\begin{minipage}{0.75\linewidth}\footnotesize
+\textit{Notes:} Main specification, 4{,}967 trading days. Both strategies hold the sector or the risk-free asset. 0/1 own: in the sector on days forecast bullish by its own JM-XGB forecast; 0/1 index: in the sector on days the LargeCap (S\&P 500) forecast is bullish; in the risk-free asset otherwise. Annualised Sharpe ratio of excess returns after transaction costs of 5 bp one-way. Max.\ drawdown: largest fall of the total-return wealth curve after costs from a previous peak. $\Delta$SR, $\Delta$MDD: own minus index; positive = higher Sharpe ratio or smaller drawdown with the sector's own forecast. Bold: own Sharpe ratio above the index Sharpe ratio. Median: column by column over the 10 sectors.
+\end{minipage}
+\end{table}
