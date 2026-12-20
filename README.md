@@ -137,7 +137,6 @@ rm -r results/jm_labels results/xgb_proba results/hmm_univariate results/forecas
 | XGBoost with relative strength (10 sectors × 50 refits × 10 penalties) | `5_Extensions/20_relative_strength.ipynb` |
 | Window-length robustness (8-year training window) | `2_Prediction/run_window_labels.ipynb`, then `python 2_Prediction/run_window_forecasts.py` |
 
-A full re-estimation takes many hours on a laptop.
 
 The window-length robustness labels (`results/robustness_8_5/jm_labels/`) are not distributed.
 Their XGBoost probabilities are, so Table 5.8 can be regenerated at level 2. The 11/3 variant uses
